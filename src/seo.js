@@ -47,12 +47,12 @@ const url = (site, p) => site + (p === "/" ? "/" : p);
 export function jsonLd(path, site) {
   const r = routes[path];
   if (!r) return [];
-  const page = (type) => ({ "@context": "https://schema.org", "@type": type, "@id": `${url(site, path)}#webpage`, url: url(site, path), name: r.title, description: r.description, isPartOf: { "@id": `${site}/#website` }, inLanguage: "en" });
+  const page = (type) => ({ "@context": "https://schema.org", "@type": type, "@id": `${url(site, path)}#webpage`, url: url(site, path), name: r.title, description: r.description, isPartOf: { "@id": `${site}/#website` }, inLanguage: "en-IN" });
   const out = [];
   const typeByPath = { "/": "WebPage", "/services": "CollectionPage", "/projects": "CollectionPage", "/about": "AboutPage", "/contact": "ContactPage" };
-  out.push(page(typeByPath[path]));
+  out.push(page(typeByPath[path] || "WebPage"));
   if (path !== "/") {
-    out.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${site}/` }, { "@type": "ListItem", position: 2, name: r.name, item: url(site, path) }] });
+    out.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...(r.parent ? [{ "@type": "ListItem", position: 2, name: r.parent.name, item: url(site, r.parent.path) }] : []), { "@type": "ListItem", position: r.parent ? 3 : 2, name: r.name, item: url(site, path) }] });
   }
   if (path === "/services") {
     out.push({ "@context": "https://schema.org", "@type": "ItemList", itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Service", name: s.title, description: s.desc, provider: { "@id": `${site}/#org` } } })) });

@@ -13,12 +13,25 @@ export function ServiceBento() {
         const Icon = serviceIcons[s.icon];
         return (
           <Reveal key={s.title} delay={(i % 3) * 0.08} className={`h-full ${spans[s.span]} ${i === 7 ? "md:col-span-2" : ""}`}>
-            <motion.article whileHover={{ y: -6 }} className={`group relative flex h-full min-h-[190px] flex-col justify-end overflow-hidden p-6 transition-colors hover:border-a2 ${glass}`}>
-              <div className="pointer-events-none absolute -right-14 -top-24 size-64 rounded-full bg-a1 opacity-20 blur-2xl transition duration-500 group-hover:scale-125 group-hover:opacity-50" />
-              <Icon className="absolute left-6 top-6 text-a2" size={26} />
-              <h3 className="relative mb-2 font-display text-[1.35rem] font-bold">{s.title}</h3>
-              <p className="relative max-w-[42ch] text-[15px] text-mute">{s.desc}</p>
-            </motion.article>
+            <motion.article
+  whileHover={{ y: -6 }}
+  className={`group relative flex h-full min-h-[220px] flex-col items-start p-6 transition-colors hover:border-a2 ${glass}`}
+>
+  <div className="pointer-events-none absolute -right-14 -top-24 size-64 rounded-full bg-a1 opacity-20 blur-2xl transition duration-500 group-hover:scale-125 group-hover:opacity-50" />
+
+  <div className="relative mb-8 flex size-12 shrink-0 items-center justify-center">
+    <Icon className="text-a2" size={28} />
+  </div>
+
+  <div className="relative mt-auto">
+    <h3 className="mb-2 font-display text-[1.35rem] font-bold">
+      {s.title}
+    </h3>
+    <p className="max-w-[42ch] text-[15px] leading-relaxed text-mute">
+      {s.desc}
+    </p>
+  </div>
+</motion.article>
           </Reveal>
         );
       })}
@@ -53,12 +66,21 @@ export function Stats() {
 
 export function Why() {
   return (
-    <div>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
       {why.map(([t, d], i) => (
         <Reveal key={t}>
-          <motion.div whileHover={{ x: 12 }} className="flex gap-5 border-b border-line py-5">
-            <b className="min-w-7 font-display text-a2">0{i + 1}</b>
-            <span><h3 className="mb-1 font-display text-xl font-bold">{t}</h3><p className="text-[15px] text-mute">{d}</p></span>
+          <motion.div
+            whileHover={{ x: 6 }}
+            className="flex gap-5 border-b border-line py-5"
+          >
+            <b className="min-w-7 font-display text-a2">
+              0{i + 1}
+            </b>
+
+            <span>
+              <h3 className="mb-1 font-display text-xl font-bold">{t}</h3>
+              <p className="text-[15px] text-mute">{d}</p>
+            </span>
           </motion.div>
         </Reveal>
       ))}
@@ -157,11 +179,11 @@ export function Process() {
   );
 }
 
-export function Faq() {
+export function Faq({ items = faqs }) {
   const [open, setOpen] = useState(0);
   return (
     <div className="mt-8 max-w-[800px]">
-      {faqs.map(([q, a], k) => (
+      {items.map(([q, a], k) => (
         <div key={q} className="border-b border-line py-4">
           <button onClick={() => setOpen(open === k ? null : k)} aria-expanded={open === k} className="flex w-full items-center justify-between gap-4 text-left font-display text-lg font-medium">
             {q}
@@ -199,7 +221,7 @@ export function Testimonials() {
 export function CTA() {
   return (
     <Reveal className="mx-5 mb-10">
-      <div className="mx-auto max-w-[1200px] rounded-[36px] bg-[#0a1030] px-5 py-20 text-center text-white" style={{ backgroundImage: "radial-gradient(60% 80% at 20% 0,#3b82f6,transparent 60%),radial-gradient(60% 80% at 90% 100%,#8b5cf6,transparent 60%)" }}>
+      <div className="mx-auto max-w-[95%] rounded-[36px] bg-[#0a1030] px-5 py-20 text-center text-white" style={{ backgroundImage: "radial-gradient(60% 80% at 20% 0,#3b82f6,transparent 60%),radial-gradient(60% 80% at 90% 100%,#8b5cf6,transparent 60%)" }}>
         <h2 className="mx-auto max-w-[18ch] font-display text-[clamp(1.9rem,5vw,3.4rem)] font-bold leading-[1.08] tracking-tight">Ready to Build Something Extraordinary?</h2>
         <p className="mb-7 mt-4 opacity-85">Let’s turn your vision into a powerful digital solution.</p>
         <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15px] font-medium text-[#0a1030] transition-transform hover:-translate-y-0.5">Start Your Project <LuArrowRight size={16} /></Link>

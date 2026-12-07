@@ -14,7 +14,7 @@ export default function Home() {
         <div className="mt-7"><LinkBtn to="/services">All services <LuArrowRight size={16} /></LinkBtn></div>
       </Sec>
       <Sec>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-1 lg:gap-16">
           <Heading eyebrow="Why choose us" sub="We combine business understanding, modern engineering, and transparent collaboration to deliver digital solutions that create lasting value.">A Technology Partner <Grad>Invested in Your Success.</Grad> </Heading>
           <Why />
         </div>

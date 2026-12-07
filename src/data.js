@@ -3,6 +3,7 @@ export const nav = [["Home", "/"], ["Services", "/services"], ["About", "/about"
 
 export const services = [
   {
+    slug: "website-development",
     title: "Website Development",
     desc: "We build modern, responsive, and high-performance websites that strengthen your online presence and drive business growth.",
     icon: "web",
@@ -10,6 +11,7 @@ export const services = [
     tags: ["React JS", "Django", "Python"]
   },
   {
+    slug: "mobile-app-development",
     title: "Mobile App Development",
     desc: "We develop intuitive, high-performance Android and iOS applications for seamless user experiences.",
     icon: "mobile",
@@ -17,13 +19,31 @@ export const services = [
     tags: ["Flutter", "React Native", "Cross-platform"]
   },
   {
-    title: "Custom Software Development",
-    desc: "We create tailored software solutions that streamline business operations and improve productivity.",
+    slug: "crm-erp-development",
+    title: "CRM & ERP Software",
+    desc: "We develop customized CRM and ERP systems to manage customers, employees, inventory, finance, and business operations efficiently.",
     icon: "software",
     span: 2,
-    tags: ["ERP", "CRM", "Automation"]
+    tags: ["CRM", "ERP", "Business Management"]
   },
   {
+    slug: "social-media-automation",
+    title: "Social Media Automation",
+    desc: "We automate social media workflows, content scheduling, customer engagement, and lead management to strengthen your digital presence.",
+    icon: "automation",
+    span: 2,
+    tags: ["AI Automation", "Content Scheduling", "Lead Generation"]
+  },
+  {
+    slug: "voice-call-automation",
+    title: "AI Voice Call Bots",
+    desc: "We build intelligent voice call bots that handle customer inquiries, automate outbound calls, manage appointments, and improve customer support.",
+    icon: "voice",
+    span: 2,
+    tags: ["AI Voice Agents", "Call Automation", "Customer Support"]
+  },
+  {
+    slug: "ui-ux-design",
     title: "UI/UX Design",
     desc: "We design intuitive, engaging, and user-focused interfaces that enhance usability and user satisfaction.",
     icon: "design",
@@ -31,31 +51,35 @@ export const services = [
     tags: ["Research", "Prototypes", "Design Systems"]
   },
   {
+    slug: "seo-digital-optimization",
     title: "SEO & Digital Optimization",
     desc: "We improve search visibility, website performance, and organic reach through data-driven optimization.",
     icon: "seo",
-    span: 2,
+    span: 3,
     tags: ["Technical SEO", "Web Vitals", "Analytics"]
   },
   {
+    slug: "cloud-hosting-deployment",
     title: "Cloud Hosting & Deployment",
     desc: "We deliver secure, scalable cloud infrastructure and streamlined deployment for reliable application performance.",
     icon: "cloud",
-    span: 3,
+    span: 2,
     tags: ["Google Cloud", "AWS", "Docker", "CI/CD"]
   },
   {
+    slug: "system-optimization",
     title: "System Optimization",
     desc: "We enhance application speed, efficiency, and scalability through performance and infrastructure optimization.",
     icon: "perf",
-    span: 3,
+    span: 2,
     tags: ["Profiling", "Caching", "Scaling"]
   },
   {
+    slug: "maintenance-technical-support",
     title: "Maintenance & Technical Support",
     desc: "We ensure long-term system reliability through proactive monitoring, regular updates, and dependable technical support.",
     icon: "support",
-    span: 6,
+    span: 2,
     tags: ["Monitoring", "Updates", "SLA Support"]
   },
 ];

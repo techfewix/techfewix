@@ -26,7 +26,7 @@ export default function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${scrolled || open ? "border-line bg-base/80 backdrop-blur-xl" : "border-transparent"}`}>
-      <nav className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center gap-3 px-5" aria-label="Main">
+      <nav className="mx-auto flex h-[72px] w-full sm:max-w-[95%] items-center gap-3 px-5" aria-label="Main">
         <Logo />
         <div className="ml-auto hidden gap-7 text-[15px] md:flex">
           {nav.map(([label, to]) => (

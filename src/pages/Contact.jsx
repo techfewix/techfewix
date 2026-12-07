@@ -7,20 +7,54 @@ import { services } from "../data";
 const field = "w-full rounded-2xl border border-line bg-transparent px-3.5 py-3 text-ink outline-none focus:border-a2 focus:ring-2 focus:ring-a2/40 [&>option]:text-[#0b1224]";
 const info = [
   { i: LuMessageCircle, l: "WhatsApp", v: "+91 93605 16320", href: "https://wa.me/919360516320" },
-  { i: LuMail, l: "Email", v: "techfewix@gmail.com", href: "mailto:techfewix@gmail.com" },
+  { i: LuMail, l: "Email", v: "support@techfewix.com", href: "mailto:support@techfewix.com" },
   { i: LuPhone, l: "Phone", v: "+91 93605 16320" },
   { i: LuMapPin, l: "Office", v: "242, KAVERY NAGAR SOUTH 10TH STREET, THANJAVUR, TAMIL NADU - 613005" },
-  { i: LuClock, l: "Hours", v: "Mon–Sat · 10:00 AM–06:00 PM" },
+  { i: LuClock, l: "Hours", v: "Mon–Sat · 10:00 AM–07:00 PM" },
 ];
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
-  const submit = (e) => {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const body = `Name: ${f.get("n")}\nEmail: ${f.get("e")}\nPhone: ${f.get("p")}\n\n${f.get("d")}`;
-    window.location.href = `mailto:hello@example.com?subject=${encodeURIComponent("Project enquiry: " + f.get("s"))}&body=${encodeURIComponent(body)}`;
-    setSent(true); // Replace with your API / form service (Supabase, Formspree, etc.)
+  const [result, setResult] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setResult("");
+
+    const form = event.target;
+    const formData = new FormData(form);
+
+    formData.append(
+      "access_key",
+      import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+    );
+
+    try {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.success) {
+        setResult("Thank you! Your enquiry has been sent successfully.");
+        form.reset();
+      } else {
+        setResult("Unable to send your message. Please try again.");
+      }
+    } catch (error) {
+      setResult("Something went wrong. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -38,17 +72,20 @@ export default function Contact() {
             })}
           </Reveal>
           <Reveal>
-            <form onSubmit={submit} className={`grid gap-3.5 p-5 sm:grid-cols-2 sm:p-8 ${glass}`}>
-              {[["n", "Name", "text", "name"], ["e", "Email", "email", "email"], ["p", "Phone", "tel", "tel"]].map(([n, l, t, a]) => (
-                <label key={n} className="grid gap-1.5 text-[13px] text-mute">{l}<input name={n} type={t} autoComplete={a} required={n !== "p"} className={field} /></label>
+            <form onSubmit={onSubmit} className={`grid gap-3.5 p-5 sm:grid-cols-2 sm:p-8 ${glass}`}>
+              {[["name", "Name", "text", "name"], ["email", "Email", "email", "email"], ["phone", "Phone", "tel", "tel"]].map(([n, l, t, a]) => (
+                <label key={n} className="grid gap-1.5 text-[13px] text-mute">{l}<input name={n} type={t} autoComplete={a} required={n !== "phone"} className={field} /></label>
               ))}
               <label className="grid gap-1.5 text-[13px] text-mute">Service required
-                <select name="s" className={field}>{services.map((s) => <option key={s.title}>{s.title}</option>)}</select>
+                <select name="subject" className={field}>{services.map((s) => <option key={s.title}>{s.title}</option>)}</select>
               </label>
-              <label className="grid gap-1.5 text-[13px] text-mute sm:col-span-2">Project details<textarea name="d" rows={4} required className={field} /></label>
+              <label className="grid gap-1.5 text-[13px] text-mute sm:col-span-2">Project details<textarea name="project_details" rows={4} required className={field} /></label>
               <div className="sm:col-span-2">
-                <button type="submit" className="rounded-full bg-gradient-to-r from-a1 to-a3 px-7 py-3.5 font-medium text-white shadow-lg shadow-a1/40">Send Message</button>
-                <p role="status" className="mt-3 min-h-6 text-a2">{sent && "Thanks! Your email app should open to send the message."}</p>
+                <button type="submit" disabled={isSubmitting} className={`rounded-full bg-gradient-to-r from-a1 to-a3 px-7 py-3.5 font-medium text-white shadow-lg shadow-a1/40 transition-opacity hover:cursor-pointer ${
+                    isSubmitting ? "cursor-not-allowed opacity-60" : "" }`}>
+                  {isSubmitting ? "Sending..." : "Send Message"}
+                </button>
+                <p role="status" className="mt-3 min-h-6 text-a2">{result}</p>
               </div>
             </form>
           </Reveal>

@@ -71,16 +71,16 @@ export default function LegalPage({
             </nav>
 
             <div className="mt-6 rounded-xl border border-line bg-base p-4">
-              <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
+              <div className="mb-2 flex items-center gap-2 text-[15px] font-semibold">
                 <span className="text-a2">✦</span>
                 Need help?
               </div>
-              <p className="mb-3 text-xs leading-6 text-mute">
+              <p className="mb-3 text-sm leading-6 text-mute">
                 Have questions about our policies? Get in touch with our team.
               </p>
               <a
                 href="mailto:support@techfewix.com"
-                className="text-xs font-bold text-a1 hover:text-a3"
+                className="text-sm font-bold text-a1 hover:text-a3"
               >
                 Contact Support →
               </a>
@@ -104,7 +104,7 @@ export default function LegalPage({
                 : "Clear terms. Transparent relationships."}
             </h2>
 
-            <p className="mt-4 text-sm leading-7 text-mute">
+            <p className="mt-4 text-[15px] leading-7 text-mute">
               {subtitle}
             </p>
           </div>
@@ -129,7 +129,7 @@ export default function LegalPage({
                   </div>
                 </div>
 
-                <div className="space-y-5 pl-0 text-sm leading-8 text-mute sm:pl-[60px] sm:text-[15px]">
+                <div className="space-y-5 pl-0 text-sm leading-8 text-mute sm:pl-[60px] sm:text-[16px]">
                   {section.content}
                 </div>
               </section>

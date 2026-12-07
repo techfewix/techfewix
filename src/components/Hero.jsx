@@ -13,7 +13,7 @@ export default function Hero() {
     <section className="relative flex min-h-svh items-center overflow-hidden pb-16 pt-28">
       <div className="pointer-events-none absolute -left-32 -top-20 size-[440px] rounded-full bg-a1 opacity-30 blur-[110px]" />
       <div className="pointer-events-none absolute -bottom-24 -right-20 size-[400px] rounded-full bg-a3 opacity-30 blur-[110px]" />
-      <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 lg:grid-cols-[1.15fr_.85fr]">
+      <div className="relative mx-auto grid w-full max-w-[95%] items-center gap-10 px-5 lg:grid-cols-[1.15fr_.85fr]">
         <div>
           <motion.h1
             className="font-display text-[clamp(2.4rem,7.2vw,5.2rem)] font-bold leading-[1.05] tracking-tight"

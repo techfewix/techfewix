@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { motion } from "motion/react";
 import { useSeo } from "../useSeo";
 
-export const wrap = "mx-auto w-full max-w-[1200px] px-5";
+export const wrap = "mx-auto w-full max-w-[95%] px-5";
 export const glass = "rounded-3xl border border-line bg-card backdrop-blur-sm";
 const eyebrow = "mb-3.5 font-display text-[13px] font-medium uppercase tracking-[.14em] text-a2";
 

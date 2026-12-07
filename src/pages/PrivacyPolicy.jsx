@@ -352,7 +352,7 @@ const sections = [
         </h3>
         <p className="mt-3">
           Website:{" "}
-          <a className="text-a1 hover:underline" href="https://techfewix.com">
+          <a className="text-a1 hover:underline" href="https://techfewix.com" target="_blank" rel="noopener noreferrer">
             https://techfewix.com
           </a>
         </p>
